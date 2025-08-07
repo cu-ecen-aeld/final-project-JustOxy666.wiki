@@ -66,7 +66,7 @@ Telegram bot server application written in C# functionality:
 This project will be done only by myself.
 
 # Source Code Organization
-* Yocto Repository will be hosted at current repository https://github.com/cu-ecen-aeld/final-project-JustOxy666
+* Yocto Repository will be hosted at https://github.com/JustOxy666/final-project-assignment-justoxy666
 * `aesdsocket` application and `gnssposget` driver code will be hosted in a repository at https://github.com/JustOxy666/aesd-finalprj-linuxapps
 * Telegram Bot host application `aesd-tgbot-server` will be hosted in a repository at https://github.com/JustOxy666/aesd-finalprj-tgbotserver
 
