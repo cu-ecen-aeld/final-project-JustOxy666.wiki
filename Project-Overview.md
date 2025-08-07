@@ -10,7 +10,6 @@ Here is the simple diagram showing all hardware components of the system:
 </p>
 
 
-
 Simple workflow can be described as follows:
 * Acceleration measurement start is initiated using Telegram bot running on iPhone
 * Telegram Bot Server application running on RPi catches start signal and sends it to the socket using `nc`
@@ -24,40 +23,50 @@ Simple workflow can be described as follows:
 Build system is Yocto Project.
 
 # Hardware Platform
-Hardware platform used is Raspberry Pi 4 model B with Ublox NEO-8M GNSS module connected to it via UART. GNSS Module is soldered to a motherboard ordered from ALiExpress.
+Hardware platform used is Raspberry Pi 4 model B with Ublox NEO-8M GNSS module EVB. They are connected via UART. 
 
 # Open Source Projects Used
-TBD
+Telegram Bot API library for .NET [WTelegramBot](https://github.com/wiz0u/WTelegramBot/tree/master)
 
 # Previously Discussed Content
 The project will partially use `aesdsocket` application. Parts that will not change from existing implementation:
 * Basic application initialization
 * Establishing socket connections
-* Send/receive data to/from Linux kernel character device
+* Send/receive data to/from custom GNSS module driver running in Linux kernel space
 
 GNSS module driver will communicate to user space as a character device. Read/write functions will be partially inherited from `aesdchar` kernel module.
 Also, yocto project will be adapted to be used with Raspberry Pi 4 but otherwise will mostly stay the same
 
-
 # New Content
-`aesdsocket` will only work with GNSS driver kernel module. It will be modified to accept two commands `start` and `stop` and pass them to GNSS module driver. It will also interpret timestamped speed values returned from GNSS driver, handle failures and timeouts, calculate acceleration and return a report.
+`aesdsocket` will only work with GNSS module kernel driver. List of new functionality:
+* Accept commands `start`, `stop` and `get_status` from socket
+* On command `get_status` retrieves GNSS signal status from `gnssposget` and sends back to socket
+* On command `start` - run thread which continuously gets GNSS coordinates from `gnssposget`, calculates speed, sends acceleration data report back to socket
+* Handles errors, timeouts etc when running `start` command
+* On command `stop`, stops actions started with `start` and sends power down command to GNSS module
 
-GNSS module driver will be called `gnssaccel`. Here's list of its functions:
-* TBD
+GNSS module driver will be called `gnssposget`. Here's list of its functions:
+* Initialize Ublox NEO 8M GNSS module
+* Receive `ioctl` commands from user space
+* Receive NMEA strings from GNSS via UART
+* Parse NMEA strings and calculate current speed
+* Send GNSS signal status back to user space
+* Send GNSS coordinates back to user space
 
-TBD: Mention the new content you plan to cover with your assignment, separating between items we've discussed in class already but not included in previous assignments and items we have not yet discussed in class.
+Telegram bot server application written in C# functionality:
+* Connect to Telegram bot using official API
+* Poll for messages from client
+* Poll for messages from `aesdsocket`
+* Pass received messages to `aesdsocket`
+* Pass received messages back to client
 
 # Shared Material
 This project will be done only by myself.
 
 # Source Code Organization
-TBD: Modify the content below:
-
-Buildroot or Yocto Repository will be hosted at [TBD]
-
-ApplicationX code will be hosted in in a repository at [TBD]
-
-We request X additional repositories for application Y and Z.
+* Yocto Repository will be hosted at current repository https://github.com/cu-ecen-aeld/final-project-JustOxy666
+* `aesdsocket` application and `gnssposget` driver code will be hosted in a repository at https://github.com/JustOxy666/aesd-finalprj-linuxapps
+* Telegram Bot host application `aesd-tgbot-server` will be hosted in a repository at https://github.com/JustOxy666/aesd-finalprj-tgbotserver
 
 # Group Overview
 N/A
