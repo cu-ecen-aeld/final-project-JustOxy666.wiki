@@ -60,7 +60,7 @@ Telegram bot server application written in C# functionality:
 * Pass received messages to `aesdsocket`
 * Pass received messages back to client
 
-* .NET included in Yocto
+.NET included in Yocto
 
 # Shared Material
 This project will be done only by myself.
