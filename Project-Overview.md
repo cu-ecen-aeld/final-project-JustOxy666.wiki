@@ -78,3 +78,6 @@ JustOxy666 - Developer
 
 # Schedule Page
 https://github.com/cu-ecen-aeld/final-project-JustOxy666/wiki/Final-Project-Assignment-Schedule
+
+# GitHub project link
+https://github.com/users/JustOxy666/projects/5
