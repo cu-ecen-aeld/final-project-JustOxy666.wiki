@@ -40,10 +40,10 @@ Also, yocto project will be adapted to be used with Raspberry Pi 4 but otherwise
 # New Content
 `aesdsocket` will only work with GNSS module kernel driver. List of new functionality:
 * Accept commands `start`, `stop` and `get_status` from socket
-* On command `get_status` retrieves GNSS signal status from `gnssposget` and sends back to socket
-* On command `start` - run thread which continuously gets GNSS coordinates from `gnssposget`, calculates speed, sends acceleration data report back to socket
-* Handles errors, timeouts etc when running `start` command
-* On command `stop`, stops actions started with `start` and sends power down command to GNSS module
+* On command `get_status` retrieve GNSS signal status from `gnssposget` and send back to socket
+* On command `start` - run thread which continuously gets GNSS coordinates from `gnssposget`, calculate speed, send acceleration data report back to socket
+* Handle errors, timeouts etc when running `start` command
+* On command `stop`, stop actions started with `start` and send power down command to GNSS module
 
 GNSS module driver will be called `gnssposget`. Here's list of its functions:
 * Initialize Ublox NEO 8M GNSS module
@@ -75,4 +75,4 @@ N/A
 JustOxy666 - Developer
 
 # Schedule Page
-TBD: Include link to shared schedule wiki page below.
+https://github.com/cu-ecen-aeld/final-project-JustOxy666/wiki/Final-Project-Assignment-Schedule
