@@ -12,11 +12,11 @@ Here is the simple diagram showing all hardware components of the system:
 
 Simple workflow can be described as follows:
 * Acceleration measurement start is initiated using Telegram bot running on iPhone
-* Telegram Bot Server application running on RPi catches start signal and sends it to the socket using `nc`
+* Telegram Bot Server application running on RPi catches start signal and sends it `aesdsocked` via socket
 * Socket application retrieves start signal and passes it to GNSS driver
 * GNSS driver tests connection to satellites and returns status
-* GNSS driver interprets location from GNSS module and converts it to speed in km/h
-* Socket application interprets speed and/or status messages and sends out acceleration data to socket
+* GNSS driver interprets location from GNSS module and passes coordinates back to user space app
+* Socket application calculates speed, acceleration sends out acceleration data report to socket
 * Telegram Bot Server application gets data from socket and sends report to Telegram Bot
 
 # Target Build System
