@@ -80,4 +80,4 @@ JustOxy666 - Developer
 https://github.com/cu-ecen-aeld/final-project-JustOxy666/wiki/Final-Project-Assignment-Schedule
 
 # GitHub project link
-https://github.com/users/JustOxy666/projects/5
+[AESD Final Project - Acceleration Meter - JustOxy666](https://github.com/users/JustOxy666/projects/5)
