@@ -12,7 +12,7 @@ Here is the simple diagram showing all hardware components of the system:
 
 Simple workflow can be described as follows:
 * Acceleration measurement start is initiated using Telegram bot running on iPhone
-* Telegram Bot Server application running on RPi catches start signal and sends it `aesdsocked` via socket
+* Telegram Bot Server application running on RPi catches start signal and sends it `aesdsocket` via socket
 * Socket application retrieves start signal and passes it to GNSS driver
 * GNSS driver tests connection to satellites and returns status
 * GNSS driver interprets location from GNSS module and passes coordinates back to user space app
@@ -34,8 +34,8 @@ The project will partially use `aesdsocket` application. Parts that will not cha
 * Establishing socket connections
 * Send/receive data to/from custom GNSS module driver running in Linux kernel space
 
-GNSS module driver will communicate to user space as a character device. Read/write functions will be partially inherited from `aesdchar` kernel module.
-Also, yocto project will be adapted to be used with Raspberry Pi 4 but otherwise will mostly stay the same
+GNSS module driver will communicate to user space via `ioctl`. Some functions will be partially inherited from `aesdchar` kernel module.
+Also, yocto environment will be adapted to be used with Raspberry Pi 4 but otherwise will mostly stay the same
 
 # New Content
 `aesdsocket` will only work with GNSS module kernel driver. List of new functionality:
@@ -59,6 +59,8 @@ Telegram bot server application written in C# functionality:
 * Poll for messages from `aesdsocket`
 * Pass received messages to `aesdsocket`
 * Pass received messages back to client
+
+* .NET included in Yocto
 
 # Shared Material
 This project will be done only by myself.
