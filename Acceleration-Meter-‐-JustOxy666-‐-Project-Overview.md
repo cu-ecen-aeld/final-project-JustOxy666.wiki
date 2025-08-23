@@ -23,7 +23,7 @@ Simple workflow can be described as follows:
 Build system is Yocto Project.
 
 # Hardware Platform
-Hardware platform used is Raspberry Pi 4 model B with Ublox NEO-8M GNSS module EVB. They are connected via UART. 
+Hardware platform used is Raspberry Pi 4 model B with Ublox NEO-6M GNSS module EVB. They are connected via UART. 
 
 # Open Source Projects Used
 Telegram Bot API library for .NET [WTelegramBot](https://github.com/wiz0u/WTelegramBot/tree/master)
@@ -46,7 +46,7 @@ Also, yocto environment will be adapted to be used with Raspberry Pi 4 but other
 * On command `abort`, stop actions started with `start` and send power down command to GNSS module
 
 GNSS module driver will be called `aesd-gnssposget-driver`. Here's list of its functions:
-* Initialize Ublox NEO 8M GNSS module
+* Initialize Ublox NEO 6M GNSS module
 * Receive `ioctl` commands from user space
 * Receive NMEA strings from GNSS via UART
 * Parse NMEA strings and calculate current speed
