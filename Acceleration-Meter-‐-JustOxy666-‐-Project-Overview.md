@@ -6,9 +6,8 @@ The goal of the current project is to create an application to measure vehicle a
 Here is the simple diagram showing all hardware components of the system:
 
 <p align="center">
-<img width="786" height="371" alt="final_prj_hw_overview" src="https://github.com/user-attachments/assets/343f79c5-9a82-4fee-b49b-5879463db0e3" />
+<img width="786" height="371" alt="final_prj_hw_overview" src="https://github.com/user-attachments/assets/fdb1e4b0-a44a-4451-99c4-6ce57443ecf9" />
 </p>
-
 
 Simple workflow can be described as follows:
 * Acceleration measurement start is initiated using Telegram bot running on iPhone
