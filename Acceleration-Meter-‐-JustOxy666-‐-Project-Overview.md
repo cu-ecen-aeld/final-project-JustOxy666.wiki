@@ -40,17 +40,15 @@ Also, yocto environment will be adapted to be used with Raspberry Pi 4 but other
 `aesdsocket` will be called `aesd-gnssposget-server` and will only work with GNSS module kernel driver. List of new functionality:
 * Accept commands `start`, `abort` and `get_status` from socket
 * On command `get_status` retrieve GNSS signal status from `aesd-gnssposget-driver` and send back to socket
-* On command `start` - run thread which continuously gets GNSS coordinates from `aesd-gnssposget-driver`, calculate speed, send acceleration data report back to socket
+* On command `start` - run thread which continuously gets GNSS speed from `aesd-gnssposget-driver`, analyze it and send acceleration data report back to socket
 * Handle errors, timeouts etc when running `start` command
 * On command `abort`, stop actions started with `start` and send power down command to GNSS module
 
 GNSS module driver will be called `aesd-gnssposget-driver`. Here's list of its functions:
-* Initialize Ublox NEO 6M GNSS module
-* Receive `ioctl` commands from user space
-* Receive NMEA strings from GNSS via UART
-* Parse NMEA strings and calculate current speed
-* Send GNSS signal status back to user space
-* Send GNSS coordinates back to user space
+* Initialize TTY line discipline to wrap communication with Ublox NEO 6M GNSS module 
+* Receive NMEA strings from GNSS module via UART
+* Pass GNSS signal status back to user space
+* Pass GNSS coordinates and speed back to user space
 
 Telegram bot server application written in C# functionality:
 * Connect to Telegram bot using official API
