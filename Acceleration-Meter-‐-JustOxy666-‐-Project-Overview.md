@@ -42,7 +42,7 @@ Also, yocto environment will be adapted to be used with Raspberry Pi 4 but other
 * On command `get_status` retrieve GNSS signal status from `aesd-gnssposget-driver` and send back to socket
 * On command `start` - run thread which continuously gets GNSS speed from `aesd-gnssposget-driver`, analyze it and send acceleration data report back to socket
 * Handle errors, timeouts etc when running `start` command
-* On command `abort`, stop actions started with `start` and send power down command to GNSS module
+* On command `abort`, stop actions started with `start` and disconnect from TTY Line Discipline
 
 GNSS module driver will be called `aesd-gnssposget-driver`. Here's list of its functions:
 * Initialize TTY line discipline to wrap communication with Ublox NEO 6M GNSS module 
