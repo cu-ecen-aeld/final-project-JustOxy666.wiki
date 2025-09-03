@@ -83,3 +83,6 @@ https://github.com/cu-ecen-aeld/final-project-JustOxy666/wiki/Final-Project-Assi
 
 # GitHub project link
 [AESD Final Project - Acceleration Meter - JustOxy666](https://github.com/users/JustOxy666/projects/5)
+
+# Student Video Demos
+[Final Project Video page](https://github.com/cu-ecen-aeld/final-project-JustOxy666/wiki/Acceleration-Meter-%E2%80%90-JustOxy666-%E2%80%90-Final-Project-Video)
