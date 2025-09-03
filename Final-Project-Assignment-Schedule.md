@@ -25,4 +25,4 @@ There is no owner column since this project is developed by just a one person al
 | Sprint 3 | ✔️ | [Create kernel driver for GNSS module](https://github.com/cu-ecen-aeld/final-project-JustOxy666/issues/3) |
 | Sprint 3 | ✔️ | [Adapt aesdsocket (aesd-gnssposget-server) app for final project](https://github.com/cu-ecen-aeld/final-project-JustOxy666/issues/5) |
 | Sprint 3 | ➕ | [Perform system test](https://github.com/cu-ecen-aeld/final-project-JustOxy666/issues/6) |
-| Sprint 3 | ➕ | [Record demonstration video](https://github.com/cu-ecen-aeld/final-project-JustOxy666/issues/7) |
+| Sprint 3 | 🔴 | [Record demonstration video](https://github.com/cu-ecen-aeld/final-project-JustOxy666/issues/7) |
