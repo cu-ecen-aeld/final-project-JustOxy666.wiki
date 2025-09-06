@@ -4,7 +4,7 @@ This page provides an overview of JustOxy666 contribution to the AESD Final Proj
 This project was implemented by a single person, not a group.
 
 # Video Outline
-See <TODO: insert link to video>
+See [Acceleration Meter - Coursera Project - Final Video](https://youtu.be/4ZUXAsjiqPM)
 
 The video demonstrates:
 * Powering up of Raspberry Pi 4B using power bank
